@@ -13,6 +13,46 @@ Use the locally installed `dev-browser` CLI on this machine for sandboxed browse
 - If `dev-browser` is not on PATH in the current shell, run `. "$HOME/.cargo/env"` first.
 - The embedded runtime is already installed under `~/.dev-browser`.
 
+## Before launch: read the SiteGuide and choose the mode
+
+Look for a SiteGuide for the target domain and operation before interacting:
+check the project's documented guide registry/files and the connected browser
+service's reviewed playbooks (`browser_discover`, category `playbooks`). Read
+its account/workspace prerequisites, login route, required browser mode,
+known failure states and success assertions. Use the existing guide rather
+than rediscovering the workflow. A missing guide does not authorize extra effects.
+
+| Mode | Use when | Control surface |
+| --- | --- | --- |
+| CDP-free headed ChromiumQ | First-time Google sign-in/profile seeding; a guide requires it; or the site rejects remote debugging | Native Remote View observation/input or operator assistance; no dev-browser scripts |
+| CDP headed ChromiumQ | The site's guide allows CDP and the requested workflow supports it | Installed QuickJS/Playwright dev-browser attached to the exact endpoint |
+
+**CDP-free means no remote-debugging port or pipe and no CDP attachment**,
+including background discovery/attachment by another client. Merely disconnecting
+an automation client or hiding the port is insufficient. Select this posture
+before launch. First-time Google login defaults to CDP-free even if a generic
+service policy permits attached sign-in; this operator instruction takes
+precedence. Preserve the intended persistent profile, then verify the intended
+account/service after sign-in. A ready desktop or visible login window is not
+proof of authentication. Some sites need CDP-free for the whole task, not just login.
+
+For a managed CDP-free session, follow the installed
+[agent-browser manual-login workflow](/home/ecochran76/.codex/shared/skills/agent-browser/references/cli-and-service.md#manual-login):
+`browser_open` with `mode: "manual_login"`, the selected persistent/existing
+profile and a stable task key. Require its ready native handoff; use supported
+`native_capture`/`native_input` only when current owner capabilities permit.
+Use authorized private credential input; request operator help for an actual
+factor or unsupported input gate. DOM snapshots, locators and dev-browser
+`--connect` are unavailable in this mode.
+
+Move to CDP only when the guide/site permits it and the task needs it. Use the
+owner's explicit `mode_convert` prepare/review/relaunch flow, preserving the
+profile and reconciling pending submissions first. Relaunch can lose unsaved
+state; retain the operation ID and reconcile uncertain replies. Never attach
+silently after login or open the same profile in two browser processes. On a
+CDP-related rejection, inspect the existing state and choose a controlled
+CDP-free relaunch rather than repeatedly retrying the blocked login/action.
+
 ## Start: reserve an empty desktop and launch headed ChromiumQ
 
 Prefer **headed ChromiumQ on an empty Remote View desktop** for new browser
@@ -36,11 +76,14 @@ and record the reason. Agents select routine runtime/profile details themselves.
    desktop, resolving the installed alias rather than pinning an old version.
    Use the desktop owner's supported launch mechanism, or launch on its host
    with the returned display and authorized display-access environment. Record
-   one task-owned profile, process PID and explicit loopback CDP port. Verify
-   executable, display, profile and endpoint before attaching. Use service
+   one task-owned profile and process PID. In CDP mode, request an explicit
+   loopback CDP port; in CDP-free mode, omit all remote-debugging flags. Verify
+   executable, display, profile and mode before proceeding. Use service
    observations rather than guessing DISPLAY or borrowing the operator's desktop.
-4. Attach dev-browser to that exact CDP endpoint. Inventory initial tabs and
-   owned tab IDs; reuse one desktop, browser and connection name across calls.
+4. In CDP mode, attach dev-browser to that exact endpoint. In CDP-free mode,
+   retain native Remote View control without probing a debug endpoint. Inventory
+   initial tabs/windows through the selected mode and record owned identifiers
+   available in that mode; reuse one desktop/browser across calls.
    Obtain viewer links from `remote_view_viewing_route` and return the complete
    service-provided URL. Keep lifecycle and viewing identities/generations distinct.
 
@@ -50,7 +93,7 @@ handoff and scoped release. Attach only to an explicitly exposed authorized
 CDP endpoint. Attachment does not transfer browser ownership.
 
 Keep the existing dev-browser config, shared Chromium aliases and running daemon
-in place. The preferred path is external ChromiumQ launch plus attachment;
+in place. The CDP path is external ChromiumQ launch plus explicit attachment;
 daemon-managed launch can still select an older configured executable. Setting
 DISPLAY on a CLI call does not relocate an existing daemon/browser. If Remote
 View or launch fails, resolve/report that constraint; do not silently substitute
@@ -69,6 +112,25 @@ tab IDs separately; never equate a matching URL or process name with ownership.
 Use status/browser inventory only while intentionally operating the runtime:
 `dev-browser status` and `dev-browser browsers` can start an absent daemon.
 
+## Record reusable SiteGuide findings
+
+When a guide is missing, stale, or a task establishes a reusable site behavior,
+use the installed [developing-site-guides skill](/home/ecochran76/.codex/shared/skills/developing-site-guides/SKILL.md).
+Update the existing guide in its established format/storage; create one there
+when none exists. If location is unclear, inspect the project/service guide
+convention before choosing a destination. Keep account-specific evidence in
+the authorized private store, not a shared guide.
+
+Record the domain/operation, CDP or CDP-free requirement (separately for login
+and normal work), browser/profile prerequisites, observed targets and states,
+bounded steps, success evidence, recovery/stop conditions, tested date/version
+and evidence locator. Label observed, inferred and untested behavior explicitly.
+Capture failures such as CDP rejection without generalizing one result to every
+account or site. Exclude credentials, cookies, tokens and private page contents.
+Guide maintenance does not authorize extra submissions or exploratory effects.
+At closeout name the guide consulted/updated and its qualification limits, or
+state why no durable guide change was warranted.
+
 ## Tab and resource budget
 
 - Default to one desktop, one active browser and one working tab per task. Reuse
@@ -76,7 +138,7 @@ Use status/browser inventory only while intentionally operating the runtime:
   requires it; close a finished tab before opening another. Track owned tabs
   separately from pre-existing tabs. Raise that budget only for a concrete need
   after checking available memory and other active work, and record the reason.
-- Prefer `browser.newPage()` for disposable work; anonymous pages are cleaned
+- In CDP mode, prefer `browser.newPage()` for disposable work; anonymous pages are cleaned
   up when the script exits. Use `browser.getPage("task-purpose")` only when the
   page needs to persist across steps. Inspect `browser.listPages()` before
   creating another persistent page.
@@ -84,7 +146,7 @@ Use status/browser inventory only while intentionally operating the runtime:
   spawn more browsers or daemons because a request timed out; inspect and
   reconcile the existing task-owned session first. Stop expanding work under
   memory pressure and close expendable owned tabs before retrying.
-- Close owned named pages with `await browser.closePage("task-purpose")` on
+- In CDP mode, close owned named pages with `await browser.closePage("task-purpose")` on
   success, failure, or cancellation once they are no longer needed. Do not close
   pre-existing user tabs or another task's tabs, or delete profiles/cookies.
 - For unattended work, use `--idle-timeout 5m` when starting an exclusively
@@ -104,6 +166,8 @@ Use status/browser inventory only while intentionally operating the runtime:
 
 ## Completion and handoff
 
+Use the selected mode to close owned tabs/windows; CDP-free cleanup uses native
+controls or the launch owner, never attaches CDP just to clean up.
 Capture required results, close expendable owned tabs, and stop an exclusively
 owned idle runtime. Idle timeout is a backstop, not a substitute for cleanup.
 Attached external ChromiumQ is never idle-reaped: explicitly close the browser you launched through
@@ -128,7 +192,8 @@ intentionally retained. Do not leave unused daemons, browsers, or tabs silently.
 
 ## Common Commands
 
-After reserving a desktop and launching headed ChromiumQ, substitute its verified
+For a site permitted to use CDP, after reserving a desktop and launching
+headed ChromiumQ with debugging enabled, substitute its verified
 endpoint below. Port 9333 is an example, not an endpoint to borrow blindly.
 
 ```bash
