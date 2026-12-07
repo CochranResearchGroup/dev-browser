@@ -1,0 +1,32 @@
+{
+  "workItem": "LOCAL-0009",
+  "baseCommit": "08e0917",
+  "backup": "/home/ecochran76/.dev-browser/backups/browser-modes-site-guides-0009",
+  "source": "skills/dev-browser/SKILL.md",
+  "copies": [
+    {
+      "target": "/home/ecochran76/.codex/shared/skills/dev-browser/SKILL.md",
+      "previousSha256": "4bbf40f6c5fe14195a9efb764c349fee5648f9d79875bb870029a4b1b001ca86",
+      "sha256": "cd259b34bb00e4af6abee9a9b0c0b662952aa38000a8f2f81348663102357dcd"
+    },
+    {
+      "target": "/home/ecochran76/.agents/skills/dev-browser/SKILL.md",
+      "previousSha256": "4bbf40f6c5fe14195a9efb764c349fee5648f9d79875bb870029a4b1b001ca86",
+      "sha256": "cd259b34bb00e4af6abee9a9b0c0b662952aa38000a8f2f81348663102357dcd"
+    },
+    {
+      "target": "/home/ecochran76/.claude/skills/dev-browser/SKILL.md",
+      "previousSha256": "4bbf40f6c5fe14195a9efb764c349fee5648f9d79875bb870029a4b1b001ca86",
+      "sha256": "cd259b34bb00e4af6abee9a9b0c0b662952aa38000a8f2f81348663102357dcd"
+    }
+  ],
+  "codexAliasVerified": true,
+  "checks": {
+    "links": "passed",
+    "diff": "passed",
+    "planningFullAndActive": "passed"
+  },
+  "runtimeChanged": false,
+  "resourcesStarted": false,
+  "aggregatePolicyCheck": "Pre-existing memory-routing assertion mismatch retained; see LOCAL-0008."
+}

@@ -1,0 +1,33 @@
+{
+  "workItem": "LOCAL-0008",
+  "source": "skills/dev-browser/SKILL.md",
+  "baseCommit": "9331d8a43af343c0c6a93c44ac5952a8ab3b03e2",
+  "backup": "/home/ecochran76/.dev-browser/backups/headed-chromiumq-skill-0008",
+  "copies": [
+    {
+      "target": "/home/ecochran76/.codex/shared/skills/dev-browser/SKILL.md",
+      "previousSha256": "6dca7a17df9c8dbf236d1d8c58416ac6696f4a4970d1e446a7ebfd13ff1d46e9",
+      "sha256": "4bbf40f6c5fe14195a9efb764c349fee5648f9d79875bb870029a4b1b001ca86"
+    },
+    {
+      "target": "/home/ecochran76/.agents/skills/dev-browser/SKILL.md",
+      "previousSha256": "6dca7a17df9c8dbf236d1d8c58416ac6696f4a4970d1e446a7ebfd13ff1d46e9",
+      "sha256": "4bbf40f6c5fe14195a9efb764c349fee5648f9d79875bb870029a4b1b001ca86"
+    },
+    {
+      "target": "/home/ecochran76/.claude/skills/dev-browser/SKILL.md",
+      "previousSha256": "6dca7a17df9c8dbf236d1d8c58416ac6696f4a4970d1e446a7ebfd13ff1d46e9",
+      "sha256": "4bbf40f6c5fe14195a9efb764c349fee5648f9d79875bb870029a4b1b001ca86"
+    }
+  ],
+  "codexAliasVerified": true,
+  "runtimeChanged": false,
+  "browserResourcesStarted": false,
+  "validation": {
+    "diffCheck": "pass",
+    "fullAndActivePlanningAudits": "pass",
+    "installedCopyHashReadback": "pass",
+    "policyChecker": "fails existing repo_default assertion on unchanged main and topic; selector returns task-conditional rather than use; validation_problems empty"
+  },
+  "embeddedInstaller": "Binary was not rebuilt; existing install-skill can overwrite these updated copies with an older embedded skill."
+}
